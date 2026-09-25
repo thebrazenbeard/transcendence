@@ -337,6 +337,8 @@ print(c.action_id)
         reader = """
 import sys
 from durable_kernel import DurableReferenceKernel
+import utils.transport
+import utils.session
 k = DurableReferenceKernel(sys.argv[1])
 r = k.effect_receipts[sys.argv[2]]
 print(r.state.value, r.dispatch_attempts, k.epoch)
